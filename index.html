@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Если честно...</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #fff0f6, #ffffff);
+    text-align: center;
+    color: #d63384;
+    overflow-x: hidden;
+}
+
+.section {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    animation: fade 1s ease;
+}
+
+.section.active {
+    display: flex;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    background-color: #ff85c1;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff4da6;
+    transform: scale(1.05);
+}
+
+.reason-box {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 30px;
+}
+
+/* Сердце */
+.heart {
+    font-size: 60px;
+    animation: pulse 1.5s infinite;
+    margin: 20px 0;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Плавающие сердечки */
+.floating-heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Котики */
+.cat-container {
+    margin-top: 20px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 1s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cat-container.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.cat-container img {
+    width: 220px;
+    display: block;
+    margin: 10px auto;
+    border-radius: 20px;
+     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+
+
+/* Конфетти */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="section active" id="section1">
+    <h1>Привет, малыш</h1>
+    <p>Нажми "Открыть"</p>
+    <button onclick="nextSection(2)">Открыть</button>
+</div>
+
+<div class="section" id="section2">
+    <h2>Если говорить честно</h2>
+    <p>
+        Мне было плохо без тебя<br>
+        За время нашего расставания я осознала много всего...<br><br>
+        Меня безумно тянет к тебе<br>
+        И я готова меняться ради нас, ради тебя<br>
+        Просто будь моей всегда<br>
+        и я сделаю тебя самой счастливой<br>
+        Ты знаешь, что сейчас я постоянно очень выматываюсь<br>
+        Но знаешь ли ты, что помогает мне не сойти с ума?<br>
+        Мне помогает твое появление в моей жизни<br>
+        Время с тобой скоротечно и я максимально стараюсь<br>
+        растянуть каждую секунду вместе<br><br>
+        Я люблю тебя<br>
+        Спасибо, что ты есть у меня<br>
+
+    </p>
+    <button onclick="nextSection(3)">Дальше</button>
+</div>
+
+<div class="section" id="section3">
+    <h2>Почему я люблю тебя?</h2>
+    <button onclick="showReason()">Причина</button>
+    <div class="reason-box" id="reasonBox"></div>
+    <button onclick="nextSection(4)">Перейти к следующему этапу</button>
+</div>
+
+<div class="section" id="section4">
+    <h2>Давай попробуем снова?</h2>
+    <p>На этот раз постараемся навсегда</p>
+    <button onclick="answerYes()">Да</button>
+    <button onclick="answerYes()">КОНЕЧНО ДА</button>
+    <button onclick="answerNo()">Я согласна</button>
+
+    <div id="finalMessage"></div>
+
+    <div class="cat-container" id="cats">
+        <img src="https://i.pinimg.com/736x/b9/ef/8a/b9ef8a823abee442ef0753a929794ef4.jpg">
+        <p style="font-size:22px; font-weight:bold;">Ето мы</p>
+    </div>
+</div>
+
+<script>
+function nextSection(number) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById('section' + number).classList.add('active');
+}
+
+const reasons = [
+    "Я люблю тебя, потому что ты заставляешь меня улыбаться",
+    "Я люблю тебя, потому что мне спокойно с тобой",
+    "Я люблю тебя, потому что ты даешь мне чувство легкости",
+    "Я люблю тебя, потому что ты самая нежная и красивая",
+    "Я люблю тебя, потому что ты - все, что мне нужно",
+    "Я просто люблю любить тебя"
+];
+
+function showReason() {
+    const random = reasons[Math.floor(Math.random() * reasons.length)];
+    document.getElementById('reasonBox').innerText = random;
+}
+
+function answerYes() {
+    document.getElementById('finalMessage').innerHTML =
+        "<p style='margin-top:20px; font-size:24px;'>Теперь официально...</p><div class='heart'>❤️</div>";
+
+    document.getElementById('cats').classList.add('show');
+    launchConfetti();
+}
+
+function answerNo() {
+    document.getElementById('finalMessage').innerHTML =
+        "<p style='margin-top:20px;'>Я люблю тебя</p>";
+}
+
+/* Плавающие сердечки */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.innerText = "💗";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 800);
+
+/* Конфетти */
+function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+        const conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.backgroundColor = randomColor();
+        conf.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 5000);
+    }
+}
+
+function randomColor() {
+    const colors = ["#ff69b4", "#ff85c1", "#ffc0cb", "#ffffff"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+</script>
+
+</body>
+</html>
